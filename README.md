@@ -121,7 +121,7 @@ This is a static site — no build step required. GitHub Pages can serve `index.
 ### One-time setup
 
 1. Install [GitHub CLI](https://cli.github.com/) if needed.
-2. Authenticate:
+2. Authenticate as **nourCourses** (the repo owner):
 
 ```bash
 gh auth login -h github.com
@@ -134,22 +134,20 @@ chmod +x setup-github.sh
 ./setup-github.sh
 ```
 
-That script will create the repo, push the code, and enable GitHub Pages from the `main` branch root.
+That script pushes to [nourCourses/product-management-dashboard](https://github.com/nourCourses/product-management-dashboard) and enables GitHub Pages from the `main` branch root.
 
 ### Manual setup (alternative)
 
 ```bash
-git init -b main
-git add .
-git commit -m "Add Product Management Dashboard student demo."
-gh repo create product-management-dashboard --public --source=. --remote=origin --push
+git remote add origin https://github.com/nourCourses/product-management-dashboard.git
+git push -u origin main
 ```
 
 Then enable Pages in GitHub: **Settings → Pages → Deploy from branch `main` / folder `/`**.
 
 Your live URL will be:
 
-`https://<your-username>.github.io/product-management-dashboard/`
+**https://nourcourses.github.io/product-management-dashboard/**
 
 ## License
 
