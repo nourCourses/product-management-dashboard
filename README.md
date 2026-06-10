@@ -114,6 +114,43 @@ On first visit (empty `localStorage`), the app seeds three products:
 
 Works in all modern browsers that support ES6+ and `localStorage` (Chrome, Firefox, Safari, Edge).
 
+## Deploy to GitHub Pages
+
+This is a static site — no build step required. GitHub Pages can serve `index.html` directly from the repo root.
+
+### One-time setup
+
+1. Install [GitHub CLI](https://cli.github.com/) if needed.
+2. Authenticate:
+
+```bash
+gh auth login -h github.com
+```
+
+3. From the project folder, run:
+
+```bash
+chmod +x setup-github.sh
+./setup-github.sh
+```
+
+That script will create the repo, push the code, and enable GitHub Pages from the `main` branch root.
+
+### Manual setup (alternative)
+
+```bash
+git init -b main
+git add .
+git commit -m "Add Product Management Dashboard student demo."
+gh repo create product-management-dashboard --public --source=. --remote=origin --push
+```
+
+Then enable Pages in GitHub: **Settings → Pages → Deploy from branch `main` / folder `/`**.
+
+Your live URL will be:
+
+`https://<your-username>.github.io/product-management-dashboard/`
+
 ## License
 
 Free to use for educational purposes.
